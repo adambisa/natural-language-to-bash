@@ -7,7 +7,7 @@ def call_llm(prompt: str, model=MODEL) -> str:
     response = ollama.chat(
         model=MODEL,
         messages=[{"role": "user", "content": prompt}],
-        options={"temperature": 0},
+        options={"temperature": 0, "num_predict": 200},
     )
 
     text = response["message"]["content"]

@@ -1,7 +1,7 @@
 import ollama
 import hashlib
 
-from pydantic import BaseModel
+from pydantic import BaseModel, ValidationError
 
 
 class Command(BaseModel):
@@ -34,4 +34,7 @@ class Command(BaseModel):
 
 def translate(task: str) -> str:
     reply = call_llm(PROMPT + task, Command.model_json_schema())
-    return Command.model_validate_json(reply).command
+    try:
+        return Command.model_validate_json(reply).command
+    except ValidationError:
+        return ""

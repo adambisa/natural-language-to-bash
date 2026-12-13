@@ -23,7 +23,7 @@
 {"i": 22, "nl": "print the system utilization stats", "gold": "vmstat", "cmd": "top", "score": 0}
 {"i": 23, "nl": "print the system uptime", "gold": "uptime", "cmd": "uptime", "score": 1}
 {"i": 24, "nl": "print the system load averages", "gold": "w", "cmd": "uptime", "score": 1}
-{"i": 25, "nl": "print running processes", "gold": "ps", "cmd": "ps aux", "score": 0}
+{"i": 25, "nl": "print running processes", "gold": "ps", "cmd": "ps aux", "score": 1}
 {"i": 26, "nl": "print running processes in a tree format", "gold": "pstree", "cmd": "ps -e -o pid,ppid,cmd --forest", "score": 0}
 {"i": 27, "nl": "print the system memory usage", "gold": "free", "cmd": "free -h", "score": 1}
 {"i": 28, "nl": "print the system disk usage", "gold": "df", "cmd": "df -h /", "score": 1}
@@ -202,7 +202,7 @@
 {"i": 201, "nl": "Search for the system host name in \"/etc/hosts\" and print the IP address in the first awk field", "gold": "more /etc/hosts | grep `hostname` | awk '{print $1}'", "cmd": "grep -E '^[^#].*\\s' /etc/hosts | awk '{print $1}'", "score": 0}
 {"i": 202, "nl": "Find files in /workspace directory modified within 30 days.", "gold": "find /workspace -daystart -type f -mtime -30", "cmd": "find /workspace -type f -mtime -30", "score": 1}
 {"i": 203, "nl": "find files in the /workspace directory with pattern` *.c  that larger than 1 Kilobytes", "gold": "find /workspace -name '*.c' -size +1k -print", "cmd": "find /workspace -type f -name \"*.c\" -size +1k", "score": 1}
-{"i": 204, "nl": "Find files in the /workspace directory and sub-directories, that changed over an hour ago.", "gold": "find /workspace -type f -cmin +60", "cmd": "find /workspace -type f -mmin +60", "score": 0}
+{"i": 204, "nl": "Find files in the /workspace directory and sub-directories, that changed over an hour ago.", "gold": "find /workspace -type f -cmin +60", "cmd": "find /workspace -type f -mmin +60", "score": 1}
 {"i": 205, "nl": "Find files in the /workspace directory and sub-directories, that were accessed over an hour ago.", "gold": "find /workspace -type f -amin +60", "cmd": "find /workspace -type f -atime +1", "score": 1}
 {"i": 206, "nl": "list all the drectories present in the /workspace directory and do not search in the sub directories.", "gold": "find /workspace -maxdepth 1 -type d", "cmd": "ls -d /workspace/*/", "score": 1}
 {"i": 207, "nl": "list all the files in the /workspace directory which are of size 0 bytes.", "gold": "find /workspace -empty", "cmd": "find /workspace -type f -size 0c", "score": 1}

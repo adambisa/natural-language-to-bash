@@ -47,13 +47,13 @@ def fix_command(task: str, command: str, feedback: str) -> str:
     reply = call_llm(filled, Command.model_json_schema(), MODEL)
     return Command.model_validate_json(reply).command
 
-def solve(task: str, max_retries: int = 2) -> tuple[str, int]:
+def solve(task: str, index : int, max_retries: int = 2) -> tuple[str, int]:
     command = translate(task)
     fixes = 0
     for attempt in range(max_retries):
-        rc, stdout, stderr = run_command(command)
+        rc, stdout, stderr = run_command(command, index)
 
-        if rc == 0 and not stderr:
+        if rc == 0:
             break
         feedback = f"exit code: {rc}\n stdout: {stdout}\n stderr: {stderr}\n"
         command = fix_command(task, command, feedback)

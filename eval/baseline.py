@@ -5,9 +5,9 @@ from pathlib import Path
 from icalfa import submit_command
 
 from natural_language_to_bash.data import fetch_tasks
-from natural_language_to_bash.llm import translate
+from natural_language_to_bash.llm import solve
 
-OUT = Path("results/baseline.jsonl")
+OUT = Path("results/selfcorrect.jsonl")
 
 
 
@@ -22,12 +22,12 @@ def main():
 
     with OUT.open("w") as f:
         for i, task in enumerate(tasks):
-            cmd = translate(task["nl"])
-            score = submit_command(i, cmd, eval_mode="embed", eval_param=0.75)
+            command, fixes = solve(task["nl"])
+            score = submit_command(i, command, eval_mode="embed", eval_param=0.75)
             total += score
-            f.write(json.dumps({"i": i, "nl": task["nl"], "gold": task["bash"], "cmd": cmd, "score": score }) + "\n")
+            f.write(json.dumps({"i": i, "nl": task["nl"], "gold": task["bash"], "cmd": command, "fixes": fixes, "score": score  }) + "\n")
 
-            print(i, score, cmd)
+            print(i, score, command)
     print(f"accuracy:{total}/{len(tasks)} = {total / len(tasks):.1%}")
 
 if __name__=="__main__":

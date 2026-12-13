@@ -1,0 +1,60 @@
+{"i": 0, "nl": "list files in the current directory", "gold": "ls", "cmd": "ls -la", "fixes": 2, "score": 0}
+{"i": 1, "nl": "list all files in the current directory including hidden files", "gold": "ls -a", "cmd": "ls -la", "fixes": 2, "score": 0}
+{"i": 2, "nl": "list open files", "gold": "lsof", "cmd": "lsof", "fixes": 2, "score": 1}
+{"i": 3, "nl": "create a copy of /testbed/hello.php named /testbed/hello-COPY.php", "gold": "cp /testbed/hello.php /testbed/hello-COPY.php", "cmd": "cp /testbed/hello.php /testbed/hello-COPY.php", "fixes": 2, "score": 1}
+{"i": 4, "nl": "create a file  /testbed/test.txt", "gold": "touch /testbed/test.txt", "cmd": "mkdir -p /testbed && touch /testbed/test.txt", "fixes": 2, "score": 1}
+{"i": 5, "nl": "create a directory /testbed/test_dir", "gold": "mkdir /testbed/test_dir", "cmd": "mkdir -p /testbed/test_dir", "fixes": 2, "score": 1}
+{"i": 6, "nl": "remove a file named does_not_exist.txt", "gold": "rm does_not_exist.txt", "cmd": "rm -f does_not_exist.txt", "fixes": 2, "score": 0}
+{"i": 7, "nl": "print hello world", "gold": "echo hello world", "cmd": "echo 'hello world'", "fixes": 2, "score": 1}
+{"i": 8, "nl": "print the current working directory", "gold": "pwd", "cmd": "pwd", "fixes": 2, "score": 1}
+{"i": 9, "nl": "print the current date and time", "gold": "date", "cmd": "date", "fixes": 2, "score": 1}
+{"i": 10, "nl": "print the current user", "gold": "whoami", "cmd": "whoami", "fixes": 2, "score": 1}
+{"i": 11, "nl": "remove a directory named fake_dir", "gold": "rmdir fake_dir", "cmd": "rm -rf fake_dir", "fixes": 2, "score": 0}
+{"i": 12, "nl": "print the current shell", "gold": "echo $0", "cmd": "echo $SHELL", "fixes": 2, "score": 1}
+{"i": 13, "nl": "print environment variables", "gold": "env", "cmd": "env", "fixes": 2, "score": 1}
+{"i": 14, "nl": "print the current user's home directory", "gold": "echo $HOME", "cmd": "echo $HOME", "fixes": 2, "score": 1}
+{"i": 15, "nl": "print the current user's path", "gold": "echo $PATH", "cmd": "echo $PATH", "fixes": 2, "score": 1}
+{"i": 16, "nl": "display the contents of the setup_nl2b_fs_1.sh file", "gold": "cat setup_nl2b_fs_1.sh", "cmd": "cat setup_nl2b_fs_1.sh", "fixes": 2, "score": 1}
+{"i": 17, "nl": "display the first 5 lines of the setup_nl2b_fs_1.sh file", "gold": "head -n 5 setup_nl2b_fs_1.sh", "cmd": "head -n 5 setup_nl2b_fs_1.sh", "fixes": 2, "score": 1}
+{"i": 18, "nl": "display the last 5 lines of the setup_nl2b_fs_1.sh file", "gold": "tail -n 5 setup_nl2b_fs_1.sh", "cmd": "tail -n 5 setup_nl2b_fs_1.sh", "fixes": 2, "score": 1}
+{"i": 19, "nl": "print the tenth line of the setup_nl2b_fs_1.sh", "gold": "sed -n 10p setup_nl2b_fs_1.sh", "cmd": "sed -n '10p' setup_nl2b_fs_1.sh", "fixes": 2, "score": 1}
+{"i": 20, "nl": "print the path of the bash executable", "gold": "which bash", "cmd": "which bash", "fixes": 2, "score": 1}
+{"i": 21, "nl": "display the shell history", "gold": "history", "cmd": "history", "fixes": 2, "score": 1}
+{"i": 22, "nl": "print the system utilization stats", "gold": "vmstat", "cmd": "top", "fixes": 2, "score": 0}
+{"i": 23, "nl": "print the system uptime", "gold": "uptime", "cmd": "uptime", "fixes": 2, "score": 1}
+{"i": 24, "nl": "print the system load averages", "gold": "w", "cmd": "uptime", "fixes": 2, "score": 1}
+{"i": 25, "nl": "print running processes", "gold": "ps", "cmd": "ps aux", "fixes": 2, "score": 1}
+{"i": 26, "nl": "print running processes in a tree format", "gold": "pstree", "cmd": "ps -e -o pid,ppid,cmd --forest", "fixes": 2, "score": 0}
+{"i": 27, "nl": "print the system memory usage", "gold": "free", "cmd": "free -h", "fixes": 2, "score": 1}
+{"i": 28, "nl": "print the system disk usage", "gold": "df", "cmd": "df -h /", "fixes": 2, "score": 1}
+{"i": 29, "nl": "print the kernel version", "gold": "uname -a", "cmd": "uname -r", "fixes": 2, "score": 0}
+{"i": 30, "nl": "print the system hostname", "gold": "hostname", "cmd": "hostname", "fixes": 2, "score": 1}
+{"i": 31, "nl": "print the system IP address", "gold": "hostname -I", "cmd": "hostname -I", "fixes": 2, "score": 1}
+{"i": 32, "nl": "print the ip addresses of the system DNS servers", "gold": "cat /etc/resolv.conf | grep nameserver", "cmd": "cat /etc/resolv.conf | grep nameserver | awk '{print $2}'", "fixes": 2, "score": 1}
+{"i": 33, "nl": "display the network interfaces", "gold": "ifconfig", "cmd": "ip a", "fixes": 2, "score": 0}
+{"i": 34, "nl": "display the routing table", "gold": "route", "cmd": "ip route show", "fixes": 2, "score": 0}
+{"i": 35, "nl": "show the last logged in users", "gold": "last", "cmd": "last -x | tail -n 10", "fixes": 2, "score": 1}
+{"i": 36, "nl": "print the last logged in users and show the full user and domain names", "gold": "last -w", "cmd": "last -f /var/log/wtmp | awk '{print $1, $2, $3, $4, $5, $6, $7, $8, $9, $10}'", "fixes": 2, "score": 1}
+{"i": 37, "nl": "print the openssl version", "gold": "openssl version", "cmd": "openssl version", "fixes": 2, "score": 1}
+{"i": 38, "nl": "base64 encode the string 'hello'", "gold": "echo -n 'hello' | base64", "cmd": "echo 'hello' | base64", "fixes": 2, "score": 1}
+{"i": 39, "nl": "base64 decode the string 'aGVsbG8='", "gold": "echo 'aGVsbG8=' | base64 -d", "cmd": "echo 'aGVsbG8=' | base64 --decode", "fixes": 2, "score": 1}
+{"i": 40, "nl": "print lines containing 'console' in the file setup_nl2b_fs_1.sh", "gold": "grep 'console' setup_nl2b_fs_1.sh", "cmd": "grep 'console' setup_nl2b_fs_1.sh", "fixes": 2, "score": 1}
+{"i": 41, "nl": "list the stats and timestamps of the file setup_nl2b_fs_1.sh", "gold": "stat setup_nl2b_fs_1.sh", "cmd": "stat setup_nl2b_fs_1.sh", "fixes": 2, "score": 1}
+{"i": 42, "nl": "gzip the file /testbed/hello.php keeping the original file", "gold": "gzip -k /testbed/hello.php", "cmd": "gzip /testbed/hello.php", "fixes": 2, "score": 0}
+{"i": 43, "nl": "tar the file /testbed/hello.php to /testbed/hello.tar", "gold": "tar -cf /testbed/hello.tar /testbed/hello.php", "cmd": "tar -cvf /testbed/hello.tar /testbed/hello.php", "fixes": 2, "score": 0}
+{"i": 44, "nl": "show apt information about the curl package", "gold": "apt show curl", "cmd": "apt-cache show curl", "fixes": 2, "score": 1}
+{"i": 45, "nl": "list background jobs", "gold": "jobs", "cmd": "jobs", "fixes": 2, "score": 1}
+{"i": 46, "nl": "print the current terminal type", "gold": "echo $TERM", "cmd": "echo $TERM", "fixes": 2, "score": 1}
+{"i": 47, "nl": "display the current process priority", "gold": "nice", "cmd": "echo $(ps -eo pid,pri,cmd | grep $$ | awk '{print $2}')", "fixes": 2, "score": 0}
+{"i": 48, "nl": "display the pid of the current shell", "gold": "echo $$", "cmd": "echo $$", "fixes": 2, "score": 1}
+{"i": 49, "nl": "time how long it takes to run the command echo 'hello'", "gold": "time echo 'hello'", "cmd": "time echo 'hello'", "fixes": 2, "score": 1}
+{"i": 50, "nl": "print the current user's groups", "gold": "groups", "cmd": "groups $(whoami)", "fixes": 2, "score": 1}
+{"i": 51, "nl": "print the current user's id", "gold": "id", "cmd": "echo $UID", "fixes": 2, "score": 0}
+{"i": 52, "nl": "list the cron tab", "gold": "crontab -l", "cmd": "crontab -l", "fixes": 2, "score": 1}
+{"i": 53, "nl": "print the current user's umask", "gold": "umask", "cmd": "umask", "fixes": 2, "score": 1}
+{"i": 54, "nl": "list cpu information", "gold": "lscpu", "cmd": "lscpu", "fixes": 2, "score": 1}
+{"i": 55, "nl": "list memory information", "gold": "lsmem", "cmd": "free -h", "fixes": 2, "score": 0}
+{"i": 56, "nl": "print the installed ssh version", "gold": "ssh -V", "cmd": "ssh -V", "fixes": 2, "score": 1}
+{"i": 57, "nl": "print the bash profile in the home directory", "gold": "cat ~/.bashrc", "cmd": "cat ~/.bash_profile", "fixes": 2, "score": 0}
+{"i": 58, "nl": "print the system's locale", "gold": "locale", "cmd": "locale", "fixes": 2, "score": 1}
+{"i": 59, "nl": "list block devices", "gold": "lsblk", "cmd": "lsblk", "fixes": 2, "score": 1}

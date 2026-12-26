@@ -10,7 +10,7 @@ def connect() -> sqlite3.Connection:
 
     if _conn is None:
         DB.parent.mkdir(parents=True, exist_ok=True)
-        _conn = sqlite3.connect(DB)
+        _conn = sqlite3.connect(DB, check_same_thread=False)
         _conn.execute("CREATE TABLE IF NOT EXISTS llm_cache (key TEXT PRIMARY KEY, response TEXT NOT NULL)")
 
     return _conn

@@ -10,6 +10,7 @@ requires-python = ">=3.12"
 dependencies = [
     "datasets>=5.2.0",
     "icalfa>=0.3.6",
+    "mcp>=2.4.1",
     "ollama>=0.6.5",
 ]
 
